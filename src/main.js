@@ -5,12 +5,14 @@ import { renderTimeline, renderAutoCalcControls } from './render/timeline.js';
 import { renderCandidates } from './render/candidates.js';
 import { initMap, renderMapForDay, invalidateMapSize } from './render/map.js';
 import { renderCost } from './render/cost.js';
+import { openHelpModal, showHelpOnFirstVisit } from './render/help.js';
 
 const app = document.getElementById('app');
 
 app.innerHTML = `
-  <header class="flex-shrink-0 bg-gradient-to-br from-primary-dark to-primary px-[18px] pb-2.5 pt-[26px] text-white">
-    <div class="text-[10.5px] font-medium tracking-[.16em] opacity-80">${tripInfo.dateRange} ・ MEMBERS ${tripInfo.members}</div>
+  <header class="relative flex-shrink-0 bg-gradient-to-br from-primary-dark to-primary px-[18px] pb-2.5 pt-[26px] text-white">
+    <button id="help-btn" class="absolute right-[14px] top-[22px] z-10 flex h-7 w-7 items-center justify-center rounded-full bg-white/15 text-[14px] font-bold" aria-label="使い方ヘルプ">❓</button>
+    <div class="pr-9 text-[10.5px] font-medium tracking-[.16em] opacity-80">${tripInfo.dateRange} ・ MEMBERS ${tripInfo.members}</div>
     <h1 class="my-0.5 mb-3.5 font-serif text-[19px] font-bold">${tripInfo.title}</h1>
     <div id="day-tabs" class="flex gap-1.5"></div>
   </header>
@@ -99,6 +101,9 @@ function render() {
 subscribe(() => render());
 render();
 renderMapLegend();
+
+document.getElementById('help-btn').addEventListener('click', () => openHelpModal());
+showHelpOnFirstVisit();
 
 // ---- bottom tab switching ----
 const bottomTabButtons = document.querySelectorAll('.bt');

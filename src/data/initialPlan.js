@@ -25,7 +25,7 @@ export function createInitialState() {
         area: '小樽',
         date: '2026-08-29',
         timeline: [
-          { id: 't2-1', time: '08:00', name: 'レンタカーで出発', genre: 'move', duration: '-', lat: 43.0685, lng: 141.3508, address: '' },
+          { id: 't2-1', time: '08:00', name: 'レンタカーで小樽へ移動(有料道路 札樽自動車道 経由)', genre: 'move', duration: '45分', lat: 43.1908, lng: 140.9944, address: '小樽市稲穂2丁目(小樽駅)' },
           { id: 't2-hotel', time: '20:00', name: 'ホテル 到着(仮・宿泊先未定)', genre: 'hotel', duration: '-', lat: null, lng: null, address: '' },
         ],
       },
@@ -41,7 +41,7 @@ export function createInitialState() {
     },
     customSpots: [],
     transportCost: {
-      distanceKm: 60,
+      distanceKm: 38,
       fuelEfficiencyKmPerL: 15,
       fuelPricePerL: 175,
       tollFee: 0,

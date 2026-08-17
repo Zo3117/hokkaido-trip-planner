@@ -143,15 +143,16 @@ function openEditModal(dayNum, itemId) {
         </label>
       </div>
       <p class="text-[10.5px] text-muted">緯度・経度を設定すると、地図表示と「時刻の自動計算」機能の移動時間計算に反映されます。</p>
+      ${item.genre === 'hotel' ? '<p class="text-[10.5px] text-[#9C5F14]">🏨 宿泊予定は削除できません。ホテル名・住所・時刻は編集できます。</p>' : ''}
       <div class="mt-2 flex gap-2">
-        <button type="button" id="delete-btn" class="flex-1 rounded-full border border-line py-2.5 text-[13px] font-bold text-[#B4463E]">削除</button>
+        ${item.genre === 'hotel' ? '' : '<button type="button" id="delete-btn" class="flex-1 rounded-full border border-line py-2.5 text-[13px] font-bold text-[#B4463E]">削除</button>'}
         <button type="submit" class="flex-1 rounded-full bg-primary py-2.5 text-[13px] font-bold text-white">保存</button>
       </div>
     </form>
   `, {
     onMount: (panel) => {
       panel.querySelector('#modal-close').addEventListener('click', closeModal);
-      panel.querySelector('#delete-btn').addEventListener('click', () => {
+      panel.querySelector('#delete-btn')?.addEventListener('click', () => {
         setState((s) => {
           s.days[dayNum].timeline = s.days[dayNum].timeline.filter((i) => i.id !== itemId);
         });
